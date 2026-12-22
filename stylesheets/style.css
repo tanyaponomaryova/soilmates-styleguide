@@ -213,7 +213,7 @@ figcaption,
 .download {
   font-family: Mono, monospace;
   font-weight: 400;
-  color: #82828f;
+  color: #93939F;
 }
 .copy p {
   font-size: clamp(16px, 2.06cqw, 23px);
