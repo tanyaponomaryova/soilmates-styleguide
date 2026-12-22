@@ -647,51 +647,67 @@
           <img loading="lazy" src="img/interface.png" alt="" />
           <h2>Интерфейс</h2>
         </header>
+        <!-- ИИ: ChatGPT (Codex) перенёс шесть блоков UI-Kit. -->
         <div class="copy" id="basics">
-          <h3>Основы</h3>
+          <h3>Палитра</h3>
           <div>
-            <p>
-              Интерфейс сочетает минималистичную структуру, светлую палитру и фотографии растений с
-              эффектом мягкого фокуса.
-            </p>
-            <p>
-              Информация организована в отдельные блоки, а визуальные акценты помогают
-              ориентироваться в процессе выбора и планирования посадок.
-            </p>
+            <p>В интерфейсе используются четырнадцать оттенков. Светлые тона разделяют фон и карточки, тёмные выделяют текст и кнопки. Зелёный и красный служат акцентами.</p>
           </div>
         </div>
+        <picture class="kit-preview">
+          <source media="(max-width: 760px)" srcset="img/ui-kit/palette-mobile.webp" width="1064" height="1592" />
+          <img loading="lazy" src="img/ui-kit/palette.webp" width="2640" height="668" alt="Два ряда образцов с HEX-кодами от #182627 до #FFFFFF" />
+        </picture>
+        <div class="copy" id="ui-type">
+          <h3>Типографика</h3>
+          <div>
+            <p>Для заголовков используется Brog Medium, для полей и кнопок — DejaVu Sans Mono Book. Небольшие пояснения и подписи набраны Inter.</p>
+          </div>
+        </div>
+        <picture class="kit-preview">
+          <source media="(max-width: 760px)" srcset="img/ui-kit/type-mobile.webp" width="1064" height="1197" />
+          <img loading="lazy" src="img/ui-kit/type.webp" width="2640" height="1078" alt="Восемь образцов набора от заголовка «План посадок» до подписи к фотографии" />
+        </picture>
         <div class="copy" id="labels">
           <h3>Элементы управления</h3>
           <div>
-            <p>
-              Используются лаконичные кнопки, поля поиска, фильтры и элементы добавления.
-              Управляющие элементы имеют простую геометрическую форму и не перегружают интерфейс.
-            </p>
+            <p>Кнопки добавляют культуру в ячейку и сохраняют план. Фильтры помогают найти растение, а переключатель позволяет сравнить свой выбор со стартовым набором.</p>
           </div>
         </div>
-        <div class="copy" id="lists">
-          <h3>Карточки и списки</h3>
-          <div>
-            <p>
-              Информация структурируется с помощью карточек, списков и отдельных текстовых блоков.
-            </p>
-          </div>
-        </div>
+        <picture class="kit-preview">
+          <source media="(max-width: 760px)" srcset="img/ui-kit/controls-mobile.webp" width="1064" height="2263" />
+          <img loading="lazy" src="img/ui-kit/controls.webp" width="2640" height="1274" alt="Кнопки, помощь, категории, выбор набора, шаги, поиск, дата, метки и навигация" />
+        </picture>
         <div class="copy" id="states">
-          <h3>Состояния</h3>
+          <h3>Данные и выбор</h3>
           <div>
-            <p>
-              Состояния элементов различаются с помощью цвета и контраста. Для выделения активных
-              элементов и действий используются фирменные акцентные цвета.
-            </p>
+            <p>Фотографии показывают, какие культуры занимают ячейки. В списке можно сравнить сроки созревания и урожай, а в форме посадки — выбрать, кто посадит растения.</p>
           </div>
         </div>
-        <div class="copy" id="icons">
-          <h3>Иконки</h3>
+        <picture class="kit-preview">
+          <source media="(max-width: 760px)" srcset="img/ui-kit/data-mobile.webp" width="1064" height="2143" />
+          <img loading="lazy" src="img/ui-kit/data.webp" width="2640" height="1338" alt="Четыре ячейки грядки, варианты посадки, строка культуры, урожай, характеристики и подсказка" />
+        </picture>
+        <div class="copy" id="lists">
+          <h3>Конструктор грядок</h3>
           <div>
-            <p>Иконки лаконичные и функциональные, без избыточной детализации.</p>
+            <p>Каталог, план грядки и сводка урожая связаны между собой. Когда меняется состав грядки, обновляются подсказки и расчёт урожая.</p>
           </div>
         </div>
+        <picture class="kit-preview">
+          <source media="(max-width: 760px)" srcset="img/ui-kit/plan-mobile.webp" width="1064" height="3261" />
+          <img loading="lazy" src="img/ui-kit/plan.webp" width="2640" height="2480" alt="Каталог культур, план из четырёх ячеек, подсказки и итоговый план с кнопкой сохранения" />
+        </picture>
+        <div class="copy" id="ui-dialogs">
+          <h3>Диалоговые окна</h3>
+          <div>
+            <p>В карточке культуры можно проверить условия выращивания и совместимость растений. При подтверждении посадки пользователь выбирает исполнителя и дату.</p>
+          </div>
+        </div>
+        <picture class="kit-preview">
+          <source media="(max-width: 760px)" srcset="img/ui-kit/dialogs-mobile.webp" width="1064" height="2461" />
+          <img loading="lazy" src="img/ui-kit/dialogs.webp" width="2640" height="1868" alt="Карточка ремонтантной клубники и диалог «Кто посадит?»" />
+        </picture>
       </section>
 
       <section id="media">

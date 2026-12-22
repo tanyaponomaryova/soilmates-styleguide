@@ -854,3 +854,15 @@ aside::-webkit-scrollbar {
     gap: 6px;
   }
 }
+
+/* ИИ: ChatGPT (Codex) оформил примеры UI-Kit. */
+.kit-preview {
+  display: block;
+  margin-top: clamp(20px, 3.7cqw, 48px);
+}
+.kit-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
