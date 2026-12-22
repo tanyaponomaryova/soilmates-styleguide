@@ -15,7 +15,7 @@ function link(target, label) {
 }
 
 // Оглавление строится по заголовкам ленты.
-const sections = Array.from(document.querySelectorAll('main section'), section => {
+const sections = Array.from(document.querySelectorAll('main section'), (section) => {
   const row = document.createElement('div')
   const title = link(section, '')
   const label = document.createElement('span')
@@ -24,7 +24,7 @@ const sections = Array.from(document.querySelectorAll('main section'), section =
   const count = document.createElement('small')
   const sub = document.createElement('div')
   sub.className = 'sub'
-  const items = Array.from(section.querySelectorAll('.copy:not([data-skip])'), block => {
+  const items = Array.from(section.querySelectorAll('.copy:not([data-skip])'), (block) => {
     const a = link(block, block.dataset.label || block.querySelector('h3').textContent)
     sub.append(a)
     return { block, a }
@@ -37,9 +37,15 @@ const sections = Array.from(document.querySelectorAll('main section'), section =
 })
 
 let current, selected
+// Выбираем последний заголовок, который прошёл верхнюю границу чтения.
 function syncNavigation() {
-  const active = sections.findLast(entry => entry.section.getBoundingClientRect().top <= 90) || sections[0]
-  const item = active.items.findLast(entry => entry.block.getBoundingClientRect().top <= Math.min(130, Math.max(90, innerHeight * .2))) || active.items[0]
+  const active =
+    sections.findLast((entry) => entry.section.getBoundingClientRect().top <= 90) || sections[0]
+  const item =
+    active.items.findLast(
+      (entry) =>
+        entry.block.getBoundingClientRect().top <= Math.min(130, Math.max(90, innerHeight * 0.2)),
+    ) || active.items[0]
   if (current === active && selected === item) return
   current?.row.classList.remove('active')
   selected?.a.removeAttribute('aria-current')
@@ -67,10 +73,11 @@ function setMenu(open) {
 }
 toggle.onclick = () => setMenu(toggle.getAttribute('aria-expanded') !== 'true')
 mobile.onchange = () => setMenu(false)
-document.addEventListener('click', event => {
-  if (event.target !== toggle && (!menu.contains(event.target) || event.target.closest('a'))) setMenu(false)
+document.addEventListener('click', (event) => {
+  if (event.target !== toggle && (!menu.contains(event.target) || event.target.closest('a')))
+    setMenu(false)
 })
-document.addEventListener('keydown', event => {
+document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
     setMenu(false)
     toggle.focus()
@@ -80,39 +87,45 @@ document.addEventListener('keydown', event => {
 for (const gallery of document.querySelectorAll('.gallery')) {
   const buttons = gallery.querySelectorAll('[data-src]')
   const image = gallery.querySelector('img')
-  for (const button of buttons) button.onclick = () => {
-    for (const tab of buttons) tab.setAttribute('aria-pressed', tab === button)
-    image.src = button.dataset.src
-    image.alt = button.textContent
-  }
+  for (const button of buttons)
+    button.onclick = () => {
+      for (const tab of buttons) tab.setAttribute('aria-pressed', tab === button)
+      image.src = button.dataset.src
+      image.alt = button.textContent
+    }
 }
 
 const statusBox = document.querySelector('output')
 let timer
 for (const button of document.querySelectorAll('[data-copy]')) {
   button.onclick = async () => {
-    const value = button.textContent.replace(/^RGB (.*)/, (_, numbers) => 'rgb(' + numbers.split(' ').join(', ') + ')')
+    const value = button.textContent.replace(
+      /^RGB (.*)/,
+      (_, numbers) => 'rgb(' + numbers.split(' ').join(', ') + ')',
+    )
     try {
       await navigator.clipboard.writeText(value)
       statusBox.textContent = 'Скопировано · ' + value
     } catch {
+      // При локальном запуске браузер может запретить Clipboard API.
       const field = document.createElement('textarea')
       field.value = value
       document.body.append(field)
       field.select()
-      statusBox.textContent = document.execCommand('copy') ? 'Скопировано' : 'Скопируйте вручную · ' + value
+      statusBox.textContent = document.execCommand('copy')
+        ? 'Скопировано'
+        : 'Скопируйте вручную · ' + value
       field.remove()
       button.focus()
     }
     clearTimeout(timer)
-    timer = setTimeout(() => statusBox.textContent = '', 2000)
+    timer = setTimeout(() => (statusBox.textContent = ''), 2000)
   }
 }
 
+// Для file:// используем встроенные копии файлов для скачивания.
 if (location.protocol === 'file:') {
   const script = document.createElement('script')
   script.src = 'scripts/offline.js'
   document.head.append(script)
 }
-
-
