@@ -124,7 +124,7 @@ for (const button of document.querySelectorAll('[data-copy]')) {
 }
 
 // Для file:// используем встроенные копии файлов для скачивания.
-if (location.protocol === 'file:') {
+if (location.protocol === 'file:' && document.querySelector('a[download]')) {
   const script = document.createElement('script')
   script.src = 'scripts/offline.js'
   document.head.append(script)

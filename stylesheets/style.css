@@ -227,8 +227,7 @@ p + p {
 .gallery,
 .cards,
 .palette,
-.specimen,
-.sample {
+.specimen {
   margin-top: 40px;
   border-radius: 4px;
 }
@@ -386,10 +385,6 @@ h4 {
 }
 .specimen div:nth-child(2) span {
   font: 500 42px Brog;
-}
-.sample {
-  width: 100%;
-  display: block;
 }
 output:not(:empty) {
   position: fixed;
@@ -607,7 +602,6 @@ section:not(#intro) header::after {
   max-width: 100%;
 }
 .versions,
-.posters,
 .proportions,
 .font-pair {
   display: grid;
@@ -617,12 +611,10 @@ section:not(#intro) header::after {
   border-radius: 4px;
 }
 .versions img,
-.posters img,
 .proportions img {
   display: block;
   width: 100%;
 }
-.posters,
 .proportions,
 .font-pair {
   gap: 16px;
@@ -714,7 +706,6 @@ section:not(#intro) header::after {
   .versions {
     grid-template-columns: repeat(2, 1fr);
   }
-  .posters,
   .proportions,
   .font-pair {
     grid-template-columns: 1fr;
@@ -797,14 +788,6 @@ nav .active > a::before {
   .logo-sheet .tabs {
     padding-inline: 6px;
   }
-}
-
-.posters img,
-.scheme-wide {
-  height: auto;
-}
-.scheme-wide {
-  margin-top: 16px;
 }
 
 aside {
